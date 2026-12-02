@@ -1,0 +1,8 @@
+{
+  "name": "Asia Exhibitions & Conventions Kiosk",
+  "description": "Vertical Full HD interactive touchscreen kiosk display for Asia Exhibitions & Conventions (Pvt) Ltd featuring promotional video loop and flagship exhibition directory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

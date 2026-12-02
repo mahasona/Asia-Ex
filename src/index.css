@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-abyss-950: #040612;
+  --color-abyss-900: #070B1E;
+  --color-abyss-850: #0D1433;
+  --color-abyss-800: #131D45;
+  --color-amber-300: #FBE09E;
+  --color-amber-400: #F4C05A;
+  --color-amber-500: #E5A435;
+  --color-amber-600: #C6831D;
+  --color-pearl: #F8FAFF;
+  --color-mist: #B5C4E0;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: #040612;
+    color: #F8FAFF;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+}
+
+/* Immersive multi-layered atmospheric canvas responsive across mobile, tablet, desktop & kiosk */
+.kiosk-canvas {
+  background:
+    radial-gradient(95% 42% at 50% 0%, rgba(56, 98, 214, 0.34) 0%, rgba(16, 26, 68, 0) 68%),
+    radial-gradient(75% 40% at 12% 38%, rgba(18, 152, 168, 0.22) 0%, rgba(7, 11, 30, 0) 65%),
+    radial-gradient(75% 42% at 90% 52%, rgba(154, 72, 198, 0.2) 0%, rgba(7, 11, 30, 0) 65%),
+    radial-gradient(90% 45% at 50% 100%, rgba(229, 164, 53, 0.16) 0%, rgba(7, 11, 30, 0) 70%),
+    linear-gradient(180deg, #070B1E 0%, #0A112B 48%, #070D24 100%);
+  background-attachment: fixed;
+}
+
+/* Subtle kiosk scrollbar for detail screen content */
+.kiosk-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.kiosk-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.kiosk-scroll::-webkit-scrollbar-thumb {
+  background: rgba(244, 192, 90, 0.32);
+  border-radius: 999px;
+}
+
+.kiosk-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(244, 192, 90, 0.54);
+}
+
+/* Slow compositor-only luminous diagonal shine sweep */
+@keyframes card-slow-shine {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  45%,
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.card-slow-shine {
+  animation: card-slow-shine 7s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
